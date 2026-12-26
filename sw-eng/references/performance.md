@@ -1,10 +1,10 @@
-# 성능과 메모리 검증
+# Performance and memory verification
 
-1. 사용자 동작이나 요청 한 종류를 고른다. 기존 SLO, 지원 기기와 데이터 규모에서 지연·처리량·메모리 예산을 찾는다. 기준이 없으면 현재값을 기준선으로 삼고 임의 목표는 가정으로 표시한다.
-2. 버전, 빌드 모드, 데이터 분포, 장치·네트워크, 동시성, 요청률, 반복 횟수와 시간을 고정한다. 최초 실행과 예열 후를 분리한다. 로컬 또는 허가된 환경에서 작은 부하로 시작하고 오류·포화가 위험 수준에 이르면 중단한다.
-3. 브라우저 워터폴과 서버 트레이스로 대기, 전송, DB, 직렬화, 렌더링을 나눈다. 병렬 구간을 중복 합산하지 않는다. 성공·실패별 지연 분포, 처리량, 오류율, CPU, 대기열을 함께 본다. 표본이 적으면 원시 관측값과 한계를 기록한다. 인스턴스별 p95를 평균내지 않는다.
-4. 메모리는 초기 안정화 → 동일 작업 반복 → 유휴·정리 → 재반복으로 측정한다. 최대 사용량과 정리 후 잔존량의 추세를 나눈다. 할당량, 살아 있는 객체, GC 시간과 프로세스 RSS를 구분한다. RSS 증가만으로 누수를 단정하지 않는다. 보유 경로와 해제 누락을 확인한다. 덤프는 민감정보가 포함될 수 있어 격리하고 공유하지 않는다.
-5. 가장 비용이 큰 구간의 가설 하나를 바꾸고 같은 부하로 재측정한다. 최적화가 정확성, 최신성, 장애 복구, 접근성 또는 다른 자원에 미친 영향도 비교한다. 반복 측정 편차보다 작은 개선은 불확실하다고 보고한다.
-6. 결과는 재현 명령·환경, 표본 수, 단위가 있는 변경 전후 값, 부작용과 회귀 감지 방법으로 남긴다. 측정할 수 없다면 관찰과 추정을 구분하고 실행 가능한 측정 절차를 제공한다.
+1. Select a user action or request. Find latency, throughput and memory budgets for the existing SLO, devices and data scale. When targets are missing, establish a baseline and label proposed targets as assumptions.
+2. Hold versions, build mode, data distribution, device, network, concurrency, arrival rate, repetitions and duration constant. Separate cold starts from warm runs. Begin with low load in an authorized environment. Stop if errors or saturation become unsafe.
+3. Use browser waterfalls and server traces to separate queuing, transfer, database, serialization and rendering time. Avoid double-counting parallel spans. Compare success and error latency distributions, throughput, error rate, CPU and backlog. Preserve raw observations for small samples. Never average instance percentiles.
+4. For memory, stabilize, repeat a workload, allow cleanup and repeat again. Compare peaks and retained growth separately. Distinguish allocation rate, live objects, GC time and RSS. Confirm retention paths before diagnosing a leak. Protect heap dumps as potentially sensitive data.
+5. Change one suspected bottleneck and repeat the workload. Compare correctness, freshness, recovery, accessibility and resource trade-offs. Treat gains smaller than run-to-run variation as inconclusive.
+6. Record commands, environment, samples, before and after values with units, side effects and regression checks. When measurement is unavailable, distinguish observations from hypotheses and provide a reproducible procedure.
 
-참고 [Google SRE 모니터링](https://sre.google/sre-book/monitoring-distributed-systems/) · [과부하 대응](https://sre.google/sre-book/handling-overload/)
+See Google SRE on [monitoring](https://sre.google/sre-book/monitoring-distributed-systems/) and [overload](https://sre.google/sre-book/handling-overload/).

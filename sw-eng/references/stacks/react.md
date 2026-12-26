@@ -1,7 +1,7 @@
 # React
 
-- 렌더링은 같은 입력에 대해 같은 결과를 내도록 유지한다. 파생값은 렌더 중 계산하고 사용자 행동에서 시작한 변경은 이벤트에서 처리한다. Effect는 외부 시스템 동기화에 사용하고 의존성 변경과 해제 시 이전 구독·요청을 정리한다.
-- 상태는 함께 바뀌는 최소 범위에 둔다. 목록 키는 데이터의 안정적인 식별자를 사용한다. 정렬·삽입 후 다른 행으로 입력 상태가 옮겨가지 않는지 검증한다. 계정 전환에서 이전 사용자의 상태가 남지 않게 한다.
-- 개발 모드에서 반복 실행되는 경로의 정리 누락을 점검한다. 실제 성능은 배포 빌드에서 다시 측정한다. 메모이제이션이나 전역 상태 추가 전에 느린 하위 트리와 구독 범위를 확인한다.
+- Keep rendering pure. Derive values during render and handle user actions in events. Use effects for external synchronization and clean up previous subscriptions and requests on dependency changes and unmount.
+- Place state in the smallest scope that needs it. Use stable data identities for keys. Test input preservation after reordering and insertion, and reset user-specific state on account changes.
+- Check cleanup during repeated development-mode execution. Measure production builds. Profile expensive subtrees and subscription scope before introducing memoization or global state.
 
-설치된 React와 렌더러, 프레임워크와 컴파일러 설정을 [버전별 문서](https://react.dev/versions), [React 규칙](https://react.dev/reference/rules), [Effect 판단](https://react.dev/learn/you-might-not-need-an-effect)과 대조한다.
+Compare installed React, renderer, framework and compiler settings with [versioned documentation](https://react.dev/versions), [React rules](https://react.dev/reference/rules) and [effect guidance](https://react.dev/learn/you-might-not-need-an-effect).

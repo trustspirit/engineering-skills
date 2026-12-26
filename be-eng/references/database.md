@@ -1,23 +1,23 @@
-# 데이터 모델과 운영 구성
+# Database design and operations
 
-엔진·버전, 데이터 크기와 증가율, 읽기·쓰기 비율, 상위 쿼리, 일관성·복구 목표를 먼저 확인한다. 아래 PostgreSQL 사례는 다른 엔진의 잠금·격리·인덱스 동작을 확인한 뒤 적용한다.
+Identify engine, version, growth, workload mix, top queries, consistency and recovery targets. Verify engine-specific locking, isolation and indexing before adapting PostgreSQL examples.
 
-## 모델과 정합성
+## Modeling and correctness
 
-- 엔티티의 식별자, 관계 수, 변경 주체, 보존·삭제 정책을 명시한다. 관계형 모델은 중복 갱신이 생기지 않게 정규화하고, 읽기 모델을 복제하면 원본, 허용 지연, 재구축 방법을 정한다. 문서형 모델은 함께 읽고 원자적으로 변경할 범위와 문서 성장 상한을 기준으로 내장·참조를 선택한다.
-- PK, 업무상 UNIQUE, NOT NULL, CHECK, FK와 삭제 동작으로 항상 성립할 규칙을 강제한다. NULL의 유일성, 논리 삭제 후 키 재사용, 테넌트 간 잘못된 참조를 테스트한다. 필요하면 부모와 자식에 테넌트를 포함한 복합 키를 사용한다. 금액은 통화와 정확한 단위·반올림 규칙, 시간은 시점과 지역 일정의 차이를 보존한다.
-- 재고 차감은 양수 수량 검증 후 재고가 충분한 행만 원자적으로 갱신하고 영향 행 수를 확인한다. 편집 충돌은 버전 조건, 여러 행의 불변식은 잠금 순서 또는 직렬화 격리와 전체 트랜잭션 재시도를 검토한다. 외부 I/O를 기다리며 잠금을 잡지 않는다.
+- Specify identity, cardinality, writers, retention and deletion. Normalize relational data to avoid update anomalies. For replicated read models, define authority, lag tolerance and rebuild procedures. For documents, choose embedding or references based on atomic access and bounded growth.
+- Enforce invariants with primary keys, business uniqueness, nullability, checks, foreign keys and deletion policies. Test null uniqueness, key reuse after soft deletion and cross-tenant references. Consider tenant-scoped composite keys. Preserve currency, exact amounts and rounding rules. Distinguish instants from local schedules.
+- Validate positive quantities and decrement stock with a conditional atomic update. Check affected rows. Consider version checks for conflicting edits and consistent lock ordering or serializable transactions with whole-transaction retries for multi-row invariants. Keep external calls outside lock holds.
 
-## 쿼리와 인덱스
+## Queries and indexes
 
-- 주요 조회마다 필터, 정렬, 반환 열, 예상 행 수를 기록한다. 예를 들어 테넌트별 최신 주문은 (tenant_id, created_at DESC, id DESC) 인덱스 후보와 동일한 순서의 복합 커서를 검증한다. 동일 시각, 페이지 사이 삽입과 정렬 키 변경 시 중복·누락 정책을 정한다.
-- 대표 분포에서 실행 계획의 추정·실제 행 수, 반복 수, 읽은 블록, 정렬 유출과 대기 시간을 비교한다. EXPLAIN ANALYZE는 실제 실행하므로 부작용 있는 쿼리는 격리된 데이터에서만 확인한다. 작은 테이블의 순차 스캔은 합리적일 수 있다.
-- 필요한 열만 읽고 N+1은 조인·일괄 조회로 줄이되 행 증폭을 측정한다. FK 참조 측 인덱스 유무를 확인한다. 중복 인덱스, 쓰기 비용, 저장량과 유지보수 비용을 함께 비교한다.
+- Record filters, sort order, projections and expected row counts. For recent orders per tenant, test an index on (tenant_id, created_at DESC, id DESC) with a matching composite cursor. Define pagination behavior under ties, inserts and mutable sort keys.
+- Compare estimated and actual rows, loops, block reads, spills and waits on representative data. EXPLAIN ANALYZE executes the statement. Isolate side-effecting queries. Sequential scans can be appropriate for small tables.
+- Project necessary columns and address N+1 queries with joins or batching while measuring row amplification. Inspect referencing-side indexes, redundancy, write amplification, storage and maintenance costs.
 
-## 운영과 배포
+## Operations and migration
 
-- [서버 자원](runtime.md) 기준으로 풀과 메모리를 계산한다. 연결 대기, 잠금 대기, 문장 실행 제한을 요청 기한에 맞춘다. 복제본 지연이 허용되지 않는 쓰기 직후 조회는 일관성을 보장하는 경로로 보낸다.
-- 유지보수 작업, 통계 갱신, 디스크·로그 증가, 복제 지연을 관찰한다. 백업 주기와 보존 기간은 허용 손실량에 맞추고 격리 복원으로 복구 시간을 검증한다.
-- 호환 가능한 스키마 추가 → 신규 쓰기 반영 → 재개 가능한 작은 배치로 기존 데이터 보충 → 누락·불일치 검증 → 읽기 전환 → 구버전 종료 후 제거 순으로 설계한다. 동시 쓰기를 덮지 않게 조건부 갱신한다. DDL 잠금과 테이블 재작성, 추가 디스크, 지연 증가에 따른 중단점과 전환 복구 방법을 먼저 확인한다.
+- Apply [server resource budgeting](runtime.md). Fit acquisition, lock and statement timeouts within request deadlines. Route reads requiring immediate consistency to a suitable source.
+- Monitor maintenance, statistics, disk and log growth and replica lag. Match backup frequency and retention to acceptable loss. Time an isolated restore.
+- Expand compatibly, capture new writes, backfill in resumable batches, reconcile, switch reads and retire old fields after old clients exit. Guard against overwriting concurrent writes. Check DDL locks, table rewrites, disk headroom, lag thresholds and rollback before rollout.
 
-참고 PostgreSQL [제약](https://www.postgresql.org/docs/current/ddl-constraints.html) · [격리](https://www.postgresql.org/docs/current/transaction-iso.html) · [실행 계획](https://www.postgresql.org/docs/current/using-explain.html)
+See PostgreSQL [constraints](https://www.postgresql.org/docs/current/ddl-constraints.html), [isolation](https://www.postgresql.org/docs/current/transaction-iso.html) and [plans](https://www.postgresql.org/docs/current/using-explain.html).

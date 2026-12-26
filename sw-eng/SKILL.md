@@ -1,21 +1,21 @@
 ---
 name: sw-eng
-description: Use for software architecture, system design, cross-stack work or unclear ownership. Route architecture, implementation, debugging, reviews, memory and performance work. 풀스택 기능, API와 UI 연동, 병목 위치가 불명확한 성능·메모리 문제에 사용한다. 단일 영역은 해당 전문 스킬로 바로 진입할 수 있다.
+description: Default entry point for every software implementation request in any language, including single-layer features, bug fixes, refactoring, tests, configuration and optimization. Also use for software architecture, system design, debugging and code review.
 ---
 
-# 엔지니어링 진입점
+# Software engineering
 
-[공통 규칙](references/general.md)을 한 번 읽는다. 요청한 결과와 실제 코드 경계를 확인하고 아래 문서를 현재 스킬 폴더 기준으로 직접 읽어 적용한다. 별도 에이전트나 중첩 호출이 필요하지 않다. 전문 스킬에서 읽는 상대 경로는 그 문서 기준이다.
+Start here before editing, even for a single file. Apply the [shared rules](references/general.md) once. Infer scope from the requested behavior and inspect the relevant entry points and callers. Follow the links below relative to this file. Read and apply the selected skills in the same session before changing their respective areas.
 
-| 변경 또는 조사 대상 | 읽을 문서 |
+| Responsibility | Guidance |
 |---|---|
-| 시스템 설계·서비스 분리·배포 구조 | [공통 아키텍처](references/system-design.md)와 해당 영역 |
-| 특정 기술의 구현·설계 판단 | [스택 선택 및 공식 문서](references/stacks.md)와 해당 영역 |
-| API, 권한, 도메인, DB, 워커, 서버 자원 | [백엔드](../be-eng/SKILL.md) |
-| 화면, 상호작용, 컴포넌트, 클라이언트 상태, 브라우저 자원 | [프런트엔드](../fe-eng/SKILL.md) |
-| 양쪽 계약이나 동작이 바뀜 | 위 두 문서 |
-| 위치가 모호한 지연·메모리 증가 | [측정](references/performance.md)으로 구간을 나누고 증거가 있는 쪽부터 읽기 |
+| Architecture, service boundaries or deployment | [System design](references/system-design.md) and relevant specialists |
+| Technology-specific decisions | [Stack selection and official documentation](references/stacks.md) |
+| API, authorization, domain, persistence, workers or server resources | [be-eng](../be-eng/SKILL.md) |
+| UI, interactions, components, client state or browser resources | [fe-eng](../fe-eng/SKILL.md) |
+| Both sides of a contract or workflow | Both specialists |
+| Unknown source of latency or memory growth | [Measurement](references/performance.md), then the implicated specialist |
 
-- 파일 확장자보다 책임을 본다. 같은 앱 안에서도 서버의 데이터 접근과 클라이언트 렌더링은 다르다. 기존 API를 그대로 소비하는 화면은 프런트만, 기존 클라이언트와 호환되는 쿼리 변경은 백엔드만 적용한다.
-- 복합 작업은 요청 예시 하나로 입력, 권한, 성공·실패 응답, 재시도, 버전 호환을 먼저 맞춘다. 이어서 저장 결과부터 사용자 피드백까지 한 흐름을 구현하거나 검토한다. 느린 응답, 중복 전송, 응답 유실 중 해당하는 실패를 양쪽에서 확인한다.
-- 조사 중 경계가 바뀌면 필요한 문서만 추가한다. 이미 적용한 문서는 재호출하지 않는다. 비개발 작업에는 적용하지 않는다. 결과는 하나로 통합한다.
+- Route by responsibility. A form using an unchanged API needs fe-eng. A compatible query change needs be-eng. A standalone build script may need only shared rules.
+- For cross-layer work, agree on one example covering input, authorization, success, failure, retries and compatibility. Trace it from storage to user feedback. Test relevant cases such as a delayed response, duplicate submission or lost acknowledgment.
+- Reassess scope as evidence changes. Load each document once and resolve nested links relative to their containing file. Avoid recursive invocation. Return one integrated result. Skip unrelated tasks.

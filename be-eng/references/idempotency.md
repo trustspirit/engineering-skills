@@ -1,21 +1,21 @@
-# 중복 실행과 장애 복구
+# Idempotency and recovery
 
-## 의도를 식별한다
+## Identify the intent
 
-- 같은 의도의 반복 효과를 정의한다. 자연스럽게 같은 상태를 만드는 갱신도 알림, 과금, 버전 증가가 중복되는지 확인한다. 주문 생성 같은 작업은 호출자가 의도마다 발급한 키를 재시도 내내 유지한다. 내용이 같은 두 주문도 별개일 수 있다.
-- 검증한 테넌트·호출자, 작업 종류와 키를 유일 범위로 둔다. 의미 있는 입력의 정규화 규칙과 버전을 정해 지문을 저장한다. 키 길이·보관량을 제한하고 같은 키에 다른 지문은 계약에 따른 충돌로 거절한다.
-- 재시도·지연 전달·오프라인 복귀 기간을 고려해 보관 기간과 만료 이후 동작을 공개한다. 영구 중복 방지가 필요한 거래는 별도 비즈니스 고유 제약을 둔다.
+- Define the effect of repeating the same intent. Even a state replacement may duplicate notifications, charges or version increments. For order creation, preserve one client-generated key across retries. Two identical payloads can represent separate orders.
+- Scope uniqueness by authenticated tenant, caller, operation and key. Store a versioned fingerprint of canonical semantic input. Bound key length and storage. Reject reuse with a different fingerprint according to the conflict contract.
+- Publish retention and expiry behavior based on retry windows, delayed delivery and offline recovery. Use a separate business uniqueness constraint when duplicates must remain impossible beyond key expiry.
 
-## 저장소 경계에 맞춰 선택한다
+## Choose the consistency boundary
 
-**짧은 로컬 쓰기** — 한 트랜잭션에서 유일 키를 원자적으로 선점하고 도메인 변경, 재현 가능한 결과와 필요한 outbox 행을 함께 커밋한다. 조회 후 삽입 경쟁을 피한다. 충돌한 요청은 DB 격리 규칙에 따라 대기 후 새 스냅샷에서 결과를 확인하거나 제한된 재시도 응답을 받는다. 실패한 트랜잭션에서 계속 조회하지 않는다. 완료 결과는 권한 재확인 후 동일한 리소스 식별자와 의미로 반환한다. 커밋 전 롤백과 커밋 후 응답 유실을 구분한다.
+**Short local writes.** Atomically claim a unique key, change domain state and persist a replayable outcome plus any outbox record in one transaction. Avoid check-then-insert races. A competing request should wait and read the committed outcome in a fresh snapshot or receive bounded retry guidance. Leave a failed transaction before querying again. Recheck access before replaying the same resource identity and equivalent result. Distinguish rollback from a lost response after commit.
 
-**장기 작업과 외부 호출** — 작업 레코드와 전달할 이벤트를 함께 저장한다. 처리 중이면 기존 작업 조회 경로를 돌려준다. 워커는 임대 기한과 소유 버전을 조건으로 상태를 갱신해 이전 워커의 늦은 완료를 차단한다. 외부 효과는 별도로 보호한다. 공급자에 동일한 작업 키를 전달하고 결과가 불명확하면 조회·대사 후 재개한다. 중복 방지와 조회 모두 불가능하면 자동 재실행을 멈추고 미확정 상태를 복구 대상으로 남긴다.
+**Long jobs and external calls.** Persist a job and its delivery event together. Return a status lookup for pending work. Guard worker updates with a lease and ownership version to reject stale completions. Protect external effects separately. Propagate a stable operation key to the provider. Reconcile uncertain outcomes before retrying. When neither deduplication nor lookup is possible, pause automatic execution and retain an unresolved record for recovery.
 
-**이벤트** — outbox 발행 후 표시 전 장애로 재발행될 수 있다. 소비자별 이벤트 ID 기록과 로컬 변경을 한 트랜잭션으로 묶고 커밋 후 승인한다. 순서가 중요하면 엔티티 버전으로 역순과 누락을 구분한다. 재시도는 한 계층에서 일시 오류에만 기한·횟수를 제한하고 지수 백오프와 무작위 지연을 적용한다. 한도 초과 시 격리와 재처리 경로를 둔다.
+**Events.** A crash after publication but before marking an outbox row can cause redelivery. Commit consumer-specific event IDs with local changes and acknowledge after commit. Use entity versions to distinguish gaps and stale events when order matters. Retry transient failures in one layer with deadlines, attempt limits, exponential backoff and jitter. Provide isolation and replay after exhaustion.
 
-## 회귀 시나리오
+## Regression scenarios
 
-같은 키로 동시 요청 두 개를 보내 도메인 행과 논리 효과가 하나인지 확인한다. 응답 유실 후 같은 ID 복구, 다른 입력 거절, 다른 테넌트 격리, 만료 후 정책, 중복 이벤트, 외부 성공 직후 워커 종료를 해당 경계에서 재현한다. 테스트가 실제로 동시에 진입하도록 장벽이나 제어 가능한 장애 지점을 사용한다.
+Synchronize concurrent requests with a barrier or controlled fault. Verify one business record and one logical effect. Test lost responses, mismatched payloads, tenant isolation, expiry, duplicate events and worker termination immediately after provider success.
 
-참고 [AWS 멱등 API](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) · [Transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html)
+See [AWS idempotent APIs](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/) and [transactional outbox](https://docs.aws.amazon.com/prescriptive-guidance/latest/cloud-design-patterns/transactional-outbox.html).

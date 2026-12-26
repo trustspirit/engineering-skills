@@ -1,6 +1,6 @@
 # Engineering Skills
 
-Three skills for Claude Code and Codex share one set of engineering rules. Use `sw-eng` for system design or work that crosses layers. Use `be-eng` or `fe-eng` directly when the scope is clear. The skill instructions are written in Korean.
+Three skills for Claude Code and Codex share one set of engineering rules. Implementation requests start with `sw-eng`, including changes to a single layer. Use `be-eng` or `fe-eng` directly when the scope is clear. All skill instructions are in English. Requests can be written in any language.
 
 | Skill | Claude Code | Codex | Scope |
 |---|---|---|---|
@@ -20,6 +20,8 @@ cd engineering-skills
 
 The installer links all three directories into [Claude Code](https://code.claude.com/docs/en/skills) at `~/.claude/skills/` and [Codex](https://developers.openai.com/codex/skills) at `~/.agents/skills/`. Keep the checkout in place. The installer checks for name conflicts before creating links and leaves unrelated installations alone.
 
+The installer appends one marked routing instruction to [Codex user instructions](https://developers.openai.com/codex/guides/agents-md) and [Claude Code user instructions](https://code.claude.com/docs/en/memory). It preserves existing content and uses a nonempty Codex override file when present. Use `./install.sh --skills-only` to skip that step.
+
 To update an existing checkout, run these commands from its root.
 
 ```sh
@@ -29,7 +31,7 @@ git pull --ff-only
 
 The installer retires previous long-name links only when they point to the old directories in this checkout. Start a new session if the skill list has not refreshed.
 
-For project-only use, copy all three skill directories together into the project's `.claude/skills/` or `.agents/skills/` directory. Keep them as siblings so relative references resolve. To uninstall a user-wide installation, remove only the three symlinks pointing to this checkout from each tool's skill directory.
+For project-only use, copy all three skill directories together into the project's `.claude/skills/` or `.agents/skills/` directory. Keep them as siblings so relative references resolve. For the same routing in a project-only installation, add the marked instruction from `install.sh` to the project's `AGENTS.md` and `CLAUDE.md`. To uninstall, remove the three links from each tool and the block delimited by `engineering-skills:start` and `engineering-skills:end` in the instruction files.
 
 ## Use the skills
 
@@ -39,7 +41,16 @@ $be-eng Review the NestJS connection pool against our Cloud Run scaling settings
 /fe-eng Reuse our React dialog for refunds and verify focus restoration.
 ```
 
-Both tools can select skills automatically. Explicit invocation allows you to choose the entry point. The router reads relevant references in the same session. Each specialist also applies the [shared rules](sw-eng/references/general.md) when called directly.
+You can also use ordinary language without naming a skill.
+
+| Request | Expected path |
+|---|---|
+| Add a loading state to the existing search form. | sw-eng → fe-eng |
+| Implement an idempotent webhook handler. | sw-eng → be-eng |
+| Add saved searches with a new API and a settings screen. | sw-eng → be-eng + fe-eng |
+| Fix a standalone build script. | sw-eng → shared rules |
+
+Codex uses `agents/openai.yaml` to allow implicit selection of sw-eng and keep specialists explicit. Claude Code uses `disable-model-invocation: true` on each specialist. The router reads specialist files directly. Routing uses model instructions. Tool settings and higher-priority instructions can affect selection. Explicit invocation lets you choose the entry point. The router reads relevant references in the same session. Each specialist also applies the [shared rules](sw-eng/references/general.md) when called directly.
 
 ## Architecture and technology guidance
 

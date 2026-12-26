@@ -1,18 +1,20 @@
-# 공통 판단 기준
+# Shared engineering rules
 
-직접 진입한 전문 스킬에도 적용한다. 시스템 구조·책임 경계·배포를 결정할 때 [공통 아키텍처](system-design.md)를 읽는다. 특정 기술에 의존하는 판단은 [스택 선택과 공식 문서 확인](stacks.md)을 따른다. 이미 읽은 문서는 중복해서 로드하지 않는다.
+Apply these rules even when a specialist is invoked directly. For architecture, ownership or deployment decisions, read [system design](system-design.md). For technology-dependent choices, follow [stack selection and documentation](stacks.md). Read each document once.
 
-- 요청이 설계, 리뷰, 진단, 구현 중 무엇인지 구분한다. 해당 저장소 지침, 인접 구현, 공개 계약, 테스트와 실행 명령을 확인한다. 설계·리뷰 요청에서는 코드를 임의로 변경하지 않는다.
-- 성공 조건을 관찰 가능한 동작으로 표현한다. 예를 들어 응답이 유실되어도 한 주문만 남아야 한다. 오류 수정은 가능한 한 먼저 재현하고 회귀 테스트로 고정한다.
-- 변경 이유가 같은 로직과 데이터의 소유자를 정한다. 외부 I/O와 정책 판단을 분리하고, 경계를 넘는 값은 검증한다. 기존 구현을 먼저 찾고, 함께 변할 의미가 일치할 때 공유한다. 새 계층·의존성·서비스는 해결하는 문제와 운영 비용을 비교해 도입한다.
-- 공개 계약 변경 시 기존 소비자, 기본값, 누락과 null, 단위와 시간대, 오류 코드, 신구 버전 공존을 확인한다. 복구하기 어려운 변경은 단계별 배포와 중단·복구 기준을 설계한다.
-- 자원마다 소유자, 최대 크기·동시성, 수명, 실패·취소 시 해제 지점을 정한다. 입력 크기나 사용자 수에 비례해 무한히 커지는 경로를 찾는다. 성능 요청, 누수 의심, 대량 처리, 주요 경로의 비용 변화에는 [측정 규칙](performance.md)을 적용한다.
-- 변경 위험에 맞춰 순수 규칙은 단위 테스트, 실제 저장소·네트워크 경계는 통합 테스트, 핵심 사용자 흐름은 동작 테스트로 확인한다. 저장소의 관련 타입 검사·린트·빌드를 실행하고 기존 실패와 새 실패를 구분한다.
-- 결과에는 결정 근거, 검증한 동작과 남은 불확실성을 짧게 남긴다. 리뷰에서는 영향이 큰 결함부터 위치, 발생 조건, 사용자 영향과 회귀 검증법을 제시한다. 실행하지 않은 검증은 명시한다.
+## Before changing code
 
-## 구현 전에 결정할 것
+- Distinguish design, review, diagnosis and implementation. Check repository instructions, nearby code, public contracts, tests and commands. Keep design and review requests read-only unless implementation is requested.
+- Define success as observable behavior. For example, losing a response must still leave one order. Reproduce a defect before fixing it where possible.
+- Check consequential assumptions against code and examples. Ask about unresolved choices that affect data loss or compatibility. State reasonable assumptions for small reversible decisions.
+- Prefer the simplest solution that meets the requirement. Defer speculative configuration, abstractions and dependencies. Tie every change to the request or verification. Avoid unrelated refactors and formatting. Clean up unused code introduced by this change.
+- For multi-step work, pair each step with a check. Keep small tasks brief.
 
-- 결과가 달라지는 가정은 코드와 사례로 먼저 확인한다. 남은 모호성이 데이터 손실이나 호환성에 영향을 주면 질문한다. 작고 되돌릴 수 있는 선택은 가정을 밝히고 진행한다.
-- 가장 단순한 해법부터 검토한다. 가상의 확장을 위한 설정, 인터페이스, 공통화는 보류한다. 각 변경을 요청한 결과나 그 검증에 연결한다. 무관한 리팩터링과 전체 포맷 변경을 피하고 이번 작업이 만든 불필요한 코드만 정리한다.
-- 여러 단계가 필요하면 단계마다 확인 방법을 붙인다. 예를 들어 중복 주문 재현 → 고유 제약과 처리 경로 수정 → 동시 요청과 재전송 검증. 작은 수정은 짧게 처리한다.
-- 장애·회귀·원인 불명의 성능 문제는 [진단 절차](diagnosis.md)를 사용한다. 완료 직전 최종 diff를 검토하고 관련 검증을 현재 변경본에서 실행한다. 종료 코드와 실제 결과, 누락·건너뛴 사례를 확인한 범위에서만 성공을 보고한다.
+## Implementation and verification
+
+- Assign ownership of data and rules that change together. Separate policy from external I/O. Validate boundary inputs. Search for existing solutions and share behavior when its meaning and reasons to change align.
+- For public contract changes, check consumers, defaults, missing versus null values, units, time zones, error codes and mixed-version deployments. Plan rollout, stop conditions and recovery for hard-to-reverse changes.
+- Define resource ownership, lifetime, size and concurrency bounds, including failure and cancellation cleanup. Apply [measurement](performance.md) to suspected leaks, large workloads, performance requests and material changes to hot paths.
+- Use [diagnosis](diagnosis.md) for regressions, incidents and unexplained slowdowns. Test pure rules in isolation, storage and network boundaries through integration, and critical workflows through observable behavior.
+- Review the final diff. Run relevant tests, type checks, lint and builds on the current revision. Inspect exit codes, skipped cases and actual output. Distinguish existing failures from new ones.
+- Report decisions, evidence, unverified behavior and uncertainty. In reviews, prioritize findings by impact and include location, trigger, consequence and a regression check.

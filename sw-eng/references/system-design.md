@@ -1,15 +1,15 @@
-# 공통 아키텍처와 시스템 설계
+# Architecture and system design
 
-새 기능의 경계, 저장소·배포 선택, 서비스 분리나 시스템 리뷰에서 적용한다. 아래 항목 중 실제 결정이 필요한 것만 다룬다.
+Apply the decisions relevant to new boundaries, storage, deployment, service extraction or architecture reviews.
 
-1. **목표와 제약** — 핵심 사용자 흐름, 반드시 지킬 불변식, 허용 지연·오류·데이터 손실, 복구 시간과 비용 범위를 정한다. 관측치와 가정을 구분한다. 규모가 선택을 좌우하면 피크 요청률, 읽기·쓰기 비율, 요청당 크기, 보존 기간과 핫키 편중을 추정한다.
-2. **소유권** — 기능 단위로 공개 계약과 내부 구현을 나눈다. 호출 방향은 진입점 → 유스케이스 → 도메인 규칙으로 유지하고 외부 시스템 변환은 경계에 둔다. 간단한 기능은 한 모듈 안에서 해결한다. 독립적인 확장·배포·장애 격리가 필요할 때만 네트워크 경계를 추가한다.
-3. **신뢰와 데이터** — 브라우저, 엣지, 서버, 데이터 저장소 중 어디서 인증·대상별 권한·입력 검증을 수행하는지 표시한다. 데이터별 원본, 쓰기 권한, 원자성 범위와 오래된 값을 허용할 읽기를 정한다. 캐시·검색·복제본은 갱신 실패 시 복구 방법까지 정한다.
-4. **실패와 용량** — 즉시 결과가 필요한 경로와 나중에 완료해도 되는 작업을 나눈다. 동기 호출은 전체 기한과 중단 조건, 비동기 작업은 전달 보장·순서·중복·재처리와 사용자에게 보일 상태를 정한다. 자동 확장으로 DB 연결이나 외부 쿼터가 먼저 고갈되는지 확인한다. [성능 측정](performance.md)으로 병목 가설을 검증한다.
-5. **운영** — 유스케이스 단위로 성공률, 지연, 처리 적체, 자원 포화와 비용을 관측한다. 부분 장애와 복구 시나리오를 재현하고, 신구 버전 공존과 롤백 가능 지점을 확인한다.
+1. **Goals and constraints.** Define the critical user journey, invariants, latency and error budgets, acceptable data loss, recovery time and cost constraints. Separate measurements from assumptions. Estimate peak request rate, read/write mix, payload size, retention and key skew when scale changes the decision.
+2. **Ownership.** Group capabilities by business responsibility and expose narrow contracts. Route entry points through use cases to domain rules. Translate external data at boundaries. Keep simple features in one module. Add network boundaries when independent scaling, deployment or fault isolation justifies them.
+3. **Trust and data.** Locate authentication, per-resource authorization and validation across browser, edge, server and storage. Identify each source of truth, writer, atomic boundary and tolerance for stale reads. Define how to repair stale caches, indexes and replicas.
+4. **Failure and capacity.** Separate immediate results from deferred work. Budget deadlines and cancellation across synchronous calls. Specify asynchronous delivery, ordering, deduplication, replay and user-visible progress. Check how autoscaling affects connection pools and quotas. Validate bottlenecks with [measurements](performance.md).
+5. **Operations.** Observe workflow success, latency, backlog, saturation and cost. Exercise partial failures and recovery. Check mixed-version compatibility and rollback points.
 
-설계 결과에는 가장 중요한 요청의 흐름, 선택 근거, 실패했을 때 남는 상태, 검증 방법을 담는다. 대안에 실질적 차이가 있으면 현재 선택을 바꿀 조건도 적는다. 폴더 구조나 특정 아키텍처 패턴을 일괄 강제하지 않는다.
+Document the critical request path, rationale, state left after failure and verification approach. Where alternatives materially differ, explain what would change the choice. Avoid imposing a universal folder structure or pattern.
 
-예를 들어 예약 화면은 잔여 좌석이 조금 늦게 표시될 수 있어도 최종 예약은 원본에서 조건부로 확정한다. 확정 응답이 유실되면 같은 의도의 결과를 조회한다. 알림 실패는 예약 자체와 따로 복구한다.
+For example, a seat map can tolerate stale availability while final reservation requires a conditional write at the source of truth. Recover a lost acknowledgment by looking up the original intent. Retry a failed notification independently.
 
-참고 [Google Cloud Well-Architected Framework](https://cloud.google.com/architecture/framework)
+See the [Google Cloud Well-Architected Framework](https://cloud.google.com/architecture/framework).

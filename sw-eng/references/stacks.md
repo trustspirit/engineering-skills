@@ -1,29 +1,29 @@
-# 스택 선택과 공식 문서 확인
+# Stack selection and current official documentation
 
-기술별 구현·설계·디버깅·리뷰에서 다음 순서로 적용한다. 링크는 공식 자료의 출발점이다. 링크가 있다는 사실만으로 최신 동작을 확인했다고 판단하지 않는다.
+Use this workflow for technology-dependent design, implementation, diagnosis and review. Links are starting points. Open the relevant documentation before claiming current behavior.
 
-## 1. 작업 대상 확인
+## Identify the target
 
-모노레포에서는 대상 앱의 매니페스트와 잠금 파일, 실제 import, 빌드 설정, 배포 대상과 실행 버전을 대조한다. 의존성 범위와 실제 해석된 버전을 구분한다. 배포 설정과 로컬이 다르면 어느 환경에 대한 판단인지 명시한다. 새 프로젝트는 요구사항과 공식 지원 조합을 확인한다.
+Inspect the affected application's manifest, lockfile, imports, build settings, deployment target and runtime. Distinguish declared ranges from resolved versions. In a monorepo, scope evidence to the affected package. Identify differences between local and deployed environments. For new projects, verify a supported combination against requirements.
 
-| 관련 책임 | 읽을 문서 |
+| Responsibility | Read |
 |---|---|
-| NestJS 모듈·요청 처리·DI | [NestJS](stacks/nestjs.md) |
-| Spring Boot, JVM 서비스, Java·Kotlin | [JVM과 Spring](stacks/jvm.md) |
-| Firebase 클라이언트·Admin·Rules·Firestore | [Firebase](stacks/firebase.md) |
-| GCP 서비스·IAM·배포·확장 | [Google Cloud](stacks/gcp.md) |
-| Cloudflare Workers·저장소·엣지 캐싱 | [Cloudflare](stacks/cloudflare.md) |
-| React 렌더링·컴포넌트·상태 | [React](stacks/react.md) |
-| Next.js 라우팅·서버 경계·캐싱 | [Next.js](stacks/nextjs.md) |
+| NestJS modules, requests and dependency injection | [NestJS](stacks/nestjs.md) |
+| Spring Boot, JVM services, Java and Kotlin | [JVM and Spring](stacks/jvm.md) |
+| Firebase clients, Admin SDK, Rules and Firestore | [Firebase](stacks/firebase.md) |
+| GCP services, IAM, deployment and scaling | [Google Cloud](stacks/gcp.md) |
+| Cloudflare Workers, storage and edge caching | [Cloudflare](stacks/cloudflare.md) |
+| React rendering, components and state | [React](stacks/react.md) |
+| Next.js routing, server boundaries and caching | [Next.js](stacks/nextjs.md) |
 
-직접 변경하거나 판단에 필요한 책임만 조합한다. 예를 들어 Cloud Run에서 NestJS 연결 풀을 조정하면 두 문서를 읽는다. Next.js의 라우팅만 변경할 때 React까지 자동으로 읽지 않는다. Firebase 클라이언트만 바꾸면 GCP 전체 설정을 조사하지 않는다. 미등록 기술은 동일한 공식 문서 확인 절차를 따른다.
+Combine only relevant guides. For NestJS pool sizing on Cloud Run, read both. A routing-only Next.js change can skip React. A Firebase client change rarely requires a full GCP review. Apply the same lookup process to unlisted technologies.
 
-## 2. 바뀔 수 있는 사실 확인
+## Check changing behavior
 
-- API 사용법, 기본값, 지원 버전, 캐싱, 권한, 런타임 제약, 할당량·요금, 폐기·이전 절차가 답에 영향을 주면 작업 시점에 웹이나 연결된 공식 문서 도구로 해당 제품의 최신 공식 문서를 열어 확인한다. 순수한 도메인 규칙이나 문구 변경에는 불필요한 조사를 생략한다.
-- 실제 사용 버전에 맞는 문서와 최신 릴리스 노트·마이그레이션 가이드를 대조한다. 구버전 자료가 없으면 공식 저장소의 해당 릴리스 태그, 설치된 타입·소스와 최소 재현으로 확인한다. 최신 버전의 동작을 구버전에 적용하거나 요청 없이 업그레이드하지 않는다.
-- 관리형 서비스는 리전, 요금제, 런타임 세대, 호환 날짜와 기능 플래그를 구분한다. 공개 한도와 프로젝트에 실제 적용된 값은 다를 수 있다. 검색에는 공개된 기술명과 버전만 사용한다. 링크가 바뀌면 공식 도메인에서 해당 주제를 다시 찾는다.
+- When a decision depends on APIs, defaults, compatibility, caching, authorization, runtime constraints, quotas, pricing, deprecations or migration paths, consult current official documentation at task time through web access or a connected documentation tool. Skip unrelated research for plain copy or domain logic.
+- Compare the deployed version's documentation with current release notes and migration guidance. If historical documentation is missing, check official release tags, installed types, source and a minimal reproduction. Avoid importing new defaults into older projects or upgrading dependencies without a request.
+- For managed services, check region, plan, runtime generation, compatibility dates and feature flags. Published limits can differ from project settings. Keep private details out of searches. If a link moves, locate the topic on the vendor's official domain.
 
-## 3. 검증과 보고
+## Verify and report
 
-판단에 영향을 준 버전·환경, 확인한 공식 문서의 구체적인 URL과 적용 결론을 함께 남긴다. 변동이 잦은 수치에는 확인일과 조건을 붙인다. 실제 프로젝트의 빌드·테스트 또는 격리된 재현 결과와 문서 근거를 구분한다. 웹 접근이 제한되거나 사용자가 금지하면 로컬 근거를 활용하고 최신 여부가 미확인인 부분과 영향을 명시한다.
+Report the relevant version or environment, a direct official URL and the decision it supports. Date volatile figures and include conditions. Separate documented behavior from local builds, tests and reproductions. When online access is unavailable or prohibited, use local evidence and state what remains unverified and why it matters.

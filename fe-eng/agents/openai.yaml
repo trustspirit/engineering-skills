@@ -1,3 +1,5 @@
 interface:
   display_name: "FE Eng"
   short_description: "Build reusable, accessible and responsive web UI"
+policy:
+  allow_implicit_invocation: false
