@@ -1,6 +1,6 @@
 ---
-name: engineering-orchestrator
-description: Entry point for software engineering across layers or with unclear ownership. Route architecture, implementation, debugging, reviews, memory and performance work. 풀스택 기능, API와 UI 연동, 병목 위치가 불명확한 성능·메모리 문제에 사용한다. 단일 영역은 해당 전문 스킬로 바로 진입할 수 있다.
+name: sw-eng
+description: Use for software architecture, system design, cross-stack work or unclear ownership. Route architecture, implementation, debugging, reviews, memory and performance work. 풀스택 기능, API와 UI 연동, 병목 위치가 불명확한 성능·메모리 문제에 사용한다. 단일 영역은 해당 전문 스킬로 바로 진입할 수 있다.
 ---
 
 # 엔지니어링 진입점
@@ -9,8 +9,10 @@ description: Entry point for software engineering across layers or with unclear 
 
 | 변경 또는 조사 대상 | 읽을 문서 |
 |---|---|
-| API, 권한, 도메인, DB, 워커, 서버 자원 | [백엔드](../engineering-backend/SKILL.md) |
-| 화면, 상호작용, 컴포넌트, 클라이언트 상태, 브라우저 자원 | [프런트엔드](../engineering-frontend/SKILL.md) |
+| 시스템 설계·서비스 분리·배포 구조 | [공통 아키텍처](references/system-design.md)와 해당 영역 |
+| 특정 기술의 구현·설계 판단 | [스택 선택 및 공식 문서](references/stacks.md)와 해당 영역 |
+| API, 권한, 도메인, DB, 워커, 서버 자원 | [백엔드](../be-eng/SKILL.md) |
+| 화면, 상호작용, 컴포넌트, 클라이언트 상태, 브라우저 자원 | [프런트엔드](../fe-eng/SKILL.md) |
 | 양쪽 계약이나 동작이 바뀜 | 위 두 문서 |
 | 위치가 모호한 지연·메모리 증가 | [측정](references/performance.md)으로 구간을 나누고 증거가 있는 쪽부터 읽기 |
 

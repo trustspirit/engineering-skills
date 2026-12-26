@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 root=$(CDPATH='' cd "$(dirname "$0")" && pwd -P)
-names='engineering-orchestrator engineering-backend engineering-frontend'
+names='sw-eng be-eng fe-eng'
 for name in $names; do
   test -r "$root/$name/SKILL.md" || { echo "Missing $name/SKILL.md" >&2; exit 1; }
 done
@@ -22,5 +22,16 @@ for phase in check link; do
         echo "Linked $dest"
       fi
     done
+  done
+done
+
+# Only retire links created by the old installer from this checkout.
+for dir in "$HOME/.agents/skills" "$HOME/.claude/skills"; do
+  for old in engineering-orchestrator engineering-backend engineering-frontend; do
+    dest="$dir/$old"
+    if [ -L "$dest" ] && [ "$(readlink "$dest")" = "$root/$old" ]; then
+      unlink "$dest"
+      echo "Retired $dest"
+    fi
   done
 done

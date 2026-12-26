@@ -1,16 +1,17 @@
 ---
-name: engineering-backend
-description: Design, implement, debug and review server APIs, data models, database configuration, migrations, transactions, idempotency, queues, server performance and memory. 백엔드 설계, 멱등성, DB 쿼리 최적화, 서버 메모리 누수에 사용한다.
+name: be-eng
+description: Design, implement, debug and review server APIs, data models, database configuration, migrations, transactions, idempotency, queues, server performance and memory. NestJS, Spring Boot, Java, Kotlin, Firebase, GCP, Cloudflare 백엔드 설계, 멱등성, DB 쿼리 최적화, 서버 메모리 누수에 사용한다.
 ---
 
 # 백엔드
 
-직접 진입해도 [공통 규칙](../engineering-orchestrator/references/general.md)을 적용한다. 관련 항목을 모두 읽는다.
+직접 진입해도 [공통 규칙](../sw-eng/references/general.md)을 적용한다. 관련 항목을 모두 읽는다.
 
+- 기술별 동작·설정 판단 → [스택 선택 및 공식 문서](../sw-eng/references/stacks.md)에서 해당 기술만 확인한다.
 - 쓰기, 재시도, 웹훅, 비동기 전송 → [멱등성과 장애 복구](references/idempotency.md)
 - 스키마, 정합성, 쿼리, 마이그레이션, DB 설정 → [데이터 설계](references/database.md)
-- 처리량, 메모리, 대량 작업, 캐시, 연결 풀 → [서버 자원](references/runtime.md)과 [측정](../engineering-orchestrator/references/performance.md)
-- 화면 동작도 바뀌면 [프런트엔드](../engineering-frontend/SKILL.md)를 한 번만 추가한다.
+- 처리량, 메모리, 대량 작업, 캐시, 연결 풀 → [서버 자원](references/runtime.md)과 [측정](../sw-eng/references/performance.md)
+- 화면 동작도 바뀌면 [프런트엔드](../fe-eng/SKILL.md)를 한 번만 추가한다.
 
 ## 경계와 계약
 
