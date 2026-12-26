@@ -10,6 +10,17 @@ Apply these rules even when a specialist is invoked directly. For architecture, 
 - Prefer the simplest solution that meets the requirement. Defer speculative configuration, abstractions and dependencies. Tie every change to the request or verification. Avoid unrelated refactors and formatting. Clean up unused code introduced by this change.
 - For multi-step work, pair each step with a check. Keep small tasks brief.
 
+## Maintain tests with each change
+
+Whenever writing or updating tests, review the existing tests for the affected behavior in the same change. Keep cleanup local to that scope.
+
+1. **Inspect before adding.** Find related cases by behavior, including parameterized cases and regression tests. Compare preconditions, actions, observable outcomes and the boundary each test exercises. Run the affected suite before editing when feasible.
+2. **Reuse or consolidate.** Update an existing case when its contract changes. Merge cases that catch the same failure under equivalent conditions. Use named parameterized cases when only inputs and expected values vary. Add a separate test for a distinct risk or setup. Keep failures independently diagnosable.
+3. **Retire obsolete coverage.** Remove a test only when another case preserves its meaningful assertions or the supported contract has explicitly retired that behavior. Remove fixtures, mocks and helpers left unused after checking callers. A failing or flaky test needs diagnosis. If equivalence is uncertain, retain the case.
+4. **Verify the result.** Rerun the affected suite and check discovery, skips and preserved outcomes. For a regression, confirm the retained case catches the original defect when practical. Explain material removals by naming the surviving coverage or retired requirement. Test counts and line coverage alone cannot establish equivalence.
+
+For example, merge two identical sequential retry tests. Keep a concurrent retry test that exercises a database race and a browser test that verifies recovery after a lost response, even if all three expect one order.
+
 ## Implementation and verification
 
 - Assign ownership of data and rules that change together. Separate policy from external I/O. Validate boundary inputs. Search for existing solutions and share behavior when its meaning and reasons to change align.

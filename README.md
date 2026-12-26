@@ -68,12 +68,17 @@ The [stack guide](sw-eng/references/stacks.md) directs the agent to identify the
 | [React](sw-eng/references/stacks/react.md) | State ownership, effects, identity and rendering costs |
 | [Next.js](sw-eng/references/stacks/nextjs.md) | Router selection, server boundaries, authorization and cache invalidation |
 
+## Test maintenance
+
+All three skills apply the [shared test maintenance rules](sw-eng/references/general.md#maintain-tests-with-each-change). When changing tests, inspect existing coverage first, consolidate equivalent cases and remove obsolete tests and unused fixtures within the affected scope. Keep distinct regression scenarios and verify that the remaining suite still detects the relevant failures.
+
 ## Routing checks
 
 Try each request in a fresh session without a skill name to assess automatic selection. Inspect the references used and the evidence behind the answer.
 
 | Request | Expected behavior |
 |---|---|
+| Add retry coverage where two sequential retry tests already exist. | Consolidate equivalent cases, preserve distinct concurrency checks and add only missing coverage. |
 | A checkout retry charged the customer twice. Review the UI and API. | Apply both specialists. Trace one intent through the provider and reconcile unknown outcomes. |
 | Can we double the database pool on Cloud Run? | Compare pool wait time, peak process count and database capacity before changing settings. |
 | Why did a Kotlin Spring service commit after an exception? | Check the actual proxy boundary, exception policy and transaction outcome. |
