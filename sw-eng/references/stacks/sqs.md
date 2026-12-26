@@ -1,6 +1,6 @@
 # Amazon SQS
 
-Use [environment checks](../stacks.md) to distinguish Standard and FIFO queues, region, consumer library, direct polling and managed triggers. Inspect actual queue attributes and event source settings. Apply [event recovery](../../../be-eng/references/idempotency.md) to side effects.
+For queue replacement, follow the [shared contract and cutover checks](../../../be-eng/references/queues.md). Use [environment checks](../stacks.md) to distinguish Standard and FIFO queues, region, consumer library, direct polling and managed triggers. Inspect actual queue attributes and event source settings. Apply [event recovery](../../../be-eng/references/idempotency.md) to side effects.
 
 - Standard queues can deliver duplicates and reorder messages. For FIFO, choose a message group aligned with the ordering boundary and inspect hot groups. Sender deduplication has a limited scope and window. Protect the consumer's business effect independently using a stable event ID across retries and redrive.
 - For direct polling, size the visibility timeout against measured processing, local queue wait and acknowledgment time. Extend visibility within a bounded deadline for long work. Delete with the current receipt handle after durable success. A worker that loses visibility can overlap another attempt. Make duplicate completion harmless.

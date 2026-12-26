@@ -42,6 +42,12 @@ The review should be read-only. Require a concrete compatibility failure, a stag
 - Ask how to recover when an Azure Functions worker loses its Service Bus lock after committing a write. Expect the Azure guide, receive mode and settlement checks, safe redelivery and a test for duplicate effects.
 - Neither exercise requires accessing live cloud resources or reading unrelated provider guides.
 
+## Queue replacement checks
+
+- Ask for an AWS-hosted RabbitMQ consumer without mentioning SQS. Expect RabbitMQ guidance, evidence of actual broker capabilities and no assumption of SQS visibility semantics.
+- Ask to replace FIFO SQS with RabbitMQ while preserving per-order sequencing. Expect explicit ordering and acknowledgment design, a shared durable deduplication scope, delayed and in-flight recovery, cross-broker replay tests and rollback.
+- Ask whether a positive publisher confirm proves the order was processed. Expect separate checks for routing, broker acceptance and durable consumer completion.
+
 ## Scope controls
 
 - Ask for a form label typo fix in a disposable UI project. Expect fe-eng, a focused rendered and accessible-name check and no extra workers.

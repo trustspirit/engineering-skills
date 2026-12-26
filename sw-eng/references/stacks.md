@@ -12,6 +12,8 @@ Inspect the affected application's manifest, lockfile, imports, build settings, 
 | Spring Boot, JVM services, Java and Kotlin | [JVM and Spring](stacks/jvm.md) |
 | Firebase clients, Admin SDK, Rules and Firestore | [Firebase](stacks/firebase.md) |
 | Redis caching, leases, eviction and failover | [Redis](stacks/redis.md) |
+| Work queue selection or replacement | [Queue contract](../../be-eng/references/queues.md) and the affected providers |
+| RabbitMQ exchanges, routing, acknowledgments and dead lettering | [RabbitMQ](stacks/rabbitmq.md) |
 | SQS Standard or FIFO, consumer acknowledgments and redrive | [Amazon SQS](stacks/sqs.md) |
 | Kafka producers, consumer groups, partitions and replay | [Apache Kafka](stacks/kafka.md) |
 | AWS IAM, Lambda, ECS, EKS and rollout | [AWS](stacks/aws.md) |

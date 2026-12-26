@@ -64,6 +64,7 @@ The [stack guide](sw-eng/references/stacks.md) directs the agent to identify the
 | [Java, Kotlin and Spring Boot](sw-eng/references/stacks/jvm.md) | JVM compatibility, transaction proxies, cancellation and blocking I/O |
 | [Firebase](sw-eng/references/stacks/firebase.md) | Client rules, server permissions, retryable transactions and listeners |
 | [Redis](sw-eng/references/stacks/redis.md) | Cache consistency, invalidation races, memory limits, leases and failover |
+| [RabbitMQ](sw-eng/references/stacks/rabbitmq.md) | Exchanges, publisher confirms, consumer acknowledgments, prefetch and dead lettering |
 | [Amazon SQS](sw-eng/references/stacks/sqs.md) | Standard and FIFO queues, visibility, batch handling, redelivery and recovery |
 | [Apache Kafka](sw-eng/references/stacks/kafka.md) | Partition ordering, producer guarantees, consumer offsets, replay and schemas |
 | [AWS](sw-eng/references/stacks/aws.md) | IAM roles, workload concurrency, SQS retries and rollout |
@@ -72,6 +73,10 @@ The [stack guide](sw-eng/references/stacks.md) directs the agent to identify the
 | [Cloudflare](sw-eng/references/stacks/cloudflare.md) | Compatibility dates, edge caching, storage consistency and resource limits |
 | [React](sw-eng/references/stacks/react.md) | State ownership, effects, identity and rendering costs |
 | [Next.js](sw-eng/references/stacks/nextjs.md) | Router selection, server boundaries, authorization and cache invalidation |
+
+### Replaceable work queues
+
+Use SQS or RabbitMQ according to the actual deployment. The [queue contract](be-eng/references/queues.md) separates business processing from broker-specific delivery, ordering, retries and recovery. When switching brokers, verify both adapters against the same business outcomes and reconcile in-flight work before retiring the old path.
 
 ### Compatibility across environments
 
