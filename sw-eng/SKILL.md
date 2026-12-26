@@ -7,11 +7,14 @@ description: Default entry point for every software implementation request in an
 
 Start here before editing, even for a single file. Apply the [shared rules](references/general.md) once. Infer scope from the requested behavior and inspect the relevant entry points and callers. Follow the links below relative to this file. Read and apply the selected skills in the same session before changing their respective areas.
 
-For implementation, follow the [delivery workflow](references/workflow.md). Use [selective subagent delegation](references/delegation.md) for independent work or high-value review when permitted. Keep contract decisions and final verification with the primary agent.
+For implementation, follow the [delivery workflow](references/workflow.md). Use [selective subagent delegation](references/delegation.md) for independent work or high-value review when permitted. The primary agent owns shared contracts and [final verification](references/verification.md).
 
 | Responsibility | Guidance |
 |---|---|
 | Architecture, service boundaries or deployment | [System design](references/system-design.md) and relevant specialists |
+| Trust boundaries, identity, sensitive data, secrets or dependencies | [Security](references/security.md) |
+| Cloud deployment, migrations or recovery | [Operational readiness](references/operations.md), [stack guidance](references/stacks.md) and [be-eng](../be-eng/SKILL.md) for service or data changes |
+| Review requests or high-risk changes | [Independent review](references/review.md) |
 | Technology-specific decisions | [Stack selection and official documentation](references/stacks.md) |
 | API, authorization, domain, persistence, workers or server resources | [be-eng](../be-eng/SKILL.md) |
 | UI, interactions, components, client state or browser resources | [fe-eng](../fe-eng/SKILL.md) |

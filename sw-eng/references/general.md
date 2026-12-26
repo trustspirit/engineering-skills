@@ -4,6 +4,8 @@ Apply these rules even when a specialist is invoked directly. For architecture, 
 
 For implementation, follow the [delivery workflow](workflow.md) even on direct specialist entry. Assigned workers follow only their scoped steps and return results to the primary agent.
 
+For any entry point, apply [security](security.md) to changes in identity, trust boundaries, data exposure, secrets, dependencies or deployment privileges, [operations](operations.md) to deployment and recovery risks, and [independent review](review.md) to reviews and high-risk changes. Assigned workers stay within their scope.
+
 ## Before changing code
 
 - Distinguish design, review, diagnosis and implementation. Check repository instructions, nearby code, public contracts, tests and commands. Keep design and review requests read-only unless implementation is requested.
@@ -29,5 +31,5 @@ For example, merge two identical sequential retry tests. Keep a concurrent retry
 - For public contract changes, check consumers, defaults, missing versus null values, units, time zones, error codes and mixed-version deployments. Plan rollout, stop conditions and recovery for hard-to-reverse changes.
 - Define resource ownership, lifetime, size and concurrency bounds, including failure and cancellation cleanup. Apply [measurement](performance.md) to suspected leaks, large workloads, performance requests and material changes to hot paths.
 - Use [diagnosis](diagnosis.md) for regressions, incidents and unexplained slowdowns. Test pure rules in isolation, storage and network boundaries through integration, and critical workflows through observable behavior.
-- Review the final diff. Run relevant tests, type checks, lint and builds on the current revision. Inspect exit codes, skipped cases and actual output. Distinguish existing failures from new ones.
+- Complete [final verification](verification.md) on the combined revision.
 - Report decisions, evidence, unverified behavior and uncertainty. In reviews, prioritize findings by impact and include location, trigger, consequence and a regression check.

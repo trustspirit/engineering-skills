@@ -1,7 +1,7 @@
 ---
 name: be-eng
 disable-model-invocation: true
-description: Backend specialist for sw-eng routing or explicit be-eng requests covering APIs, databases, idempotency, server resources, NestJS, Spring Boot, Firebase, GCP and Cloudflare.
+description: Backend specialist for sw-eng routing or explicit be-eng requests covering APIs, databases, idempotency, server resources, NestJS, Spring Boot, Firebase, AWS, Azure, GCP and Cloudflare.
 ---
 
 # Backend engineering

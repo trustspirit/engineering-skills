@@ -11,12 +11,14 @@ Inspect the affected application's manifest, lockfile, imports, build settings, 
 | NestJS modules, requests and dependency injection | [NestJS](stacks/nestjs.md) |
 | Spring Boot, JVM services, Java and Kotlin | [JVM and Spring](stacks/jvm.md) |
 | Firebase clients, Admin SDK, Rules and Firestore | [Firebase](stacks/firebase.md) |
+| AWS IAM, Lambda, ECS, EKS, SQS and rollout | [AWS](stacks/aws.md) |
+| Azure RBAC, Functions, Service Bus and App Service | [Azure](stacks/azure.md) |
 | GCP services, IAM, deployment and scaling | [Google Cloud](stacks/gcp.md) |
 | Cloudflare Workers, storage and edge caching | [Cloudflare](stacks/cloudflare.md) |
 | React rendering, components and state | [React](stacks/react.md) |
 | Next.js routing, server boundaries and caching | [Next.js](stacks/nextjs.md) |
 
-Combine only relevant guides. For NestJS pool sizing on Cloud Run, read both. A routing-only Next.js change can skip React. A Firebase client change rarely requires a full GCP review. Apply the same lookup process to unlisted technologies.
+Combine only relevant guides. Use deployment manifests and runtime bindings to select the cloud. For cross-cloud workflows, trace identity, retries, data residency and transfer costs at each handoff. For NestJS pool sizing on Cloud Run, read both. A routing-only Next.js change can skip React. A Firebase client change rarely requires a full GCP review. Apply the same lookup process to unlisted technologies.
 
 ## Check changing behavior
 

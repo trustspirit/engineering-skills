@@ -6,7 +6,7 @@ Use this workflow for implementation. Match the depth of planning and verificati
 
 Identify the user outcome, constraints and observable acceptance examples. Check existing specifications and tests. Resolve decisions that would change the contract. For a new system or high-risk change, document scope, exclusions, interfaces, failure behavior, operational constraints and rollout using the project's conventions. For a small feature, an inline example and a short plan are sufficient.
 
-Use the [system design guide](system-design.md) where boundaries change. Break the work into independently verifiable behaviors. Decide whether [delegation](delegation.md) will help before assigning implementation or review. Settle shared interfaces before parallel edits.
+Use the [system design guide](system-design.md) where boundaries change. Define [security checks](security.md) for trust boundaries and [rollout and recovery](operations.md) for operational changes before coding. Break the work into independently verifiable behaviors. Decide whether [delegation](delegation.md) will help before assigning implementation or review. Settle shared interfaces before parallel edits.
 
 ## Select the loop
 
@@ -33,4 +33,4 @@ When an executable test is impractical, specify an observable alternative before
 
 ## Integrate and verify
 
-Reconcile contributions against the same acceptance examples. Exercise cross-layer contracts and failure paths, review applicable resource budgets, and run the [final checks](general.md#implementation-and-verification) on the combined revision. Report material gaps and residual risks.
+Reconcile contributions against the same acceptance examples. For high-risk changes, apply [independent review](review.md) to the integrated diff. Resolve findings, then run [final verification](verification.md) on the combined revision. Report material gaps and residual risks.

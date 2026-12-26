@@ -63,6 +63,8 @@ The [stack guide](sw-eng/references/stacks.md) directs the agent to identify the
 | [NestJS](sw-eng/references/stacks/nestjs.md) | Module boundaries, provider lifetime and request isolation |
 | [Java, Kotlin and Spring Boot](sw-eng/references/stacks/jvm.md) | JVM compatibility, transaction proxies, cancellation and blocking I/O |
 | [Firebase](sw-eng/references/stacks/firebase.md) | Client rules, server permissions, retryable transactions and listeners |
+| [AWS](sw-eng/references/stacks/aws.md) | IAM roles, workload concurrency, SQS retries and rollout |
+| [Azure](sw-eng/references/stacks/azure.md) | Managed identities, Functions scaling, Service Bus settlement and slot swaps |
 | [Google Cloud](sw-eng/references/stacks/gcp.md) | Service identities, autoscaling, downstream limits and delivery guarantees |
 | [Cloudflare](sw-eng/references/stacks/cloudflare.md) | Compatibility dates, edge caching, storage consistency and resource limits |
 | [React](sw-eng/references/stacks/react.md) | State ownership, effects, identity and rendering costs |
@@ -74,11 +76,20 @@ The [delivery workflow](sw-eng/references/workflow.md) pairs specification-drive
 
 [Subagent delegation](sw-eng/references/delegation.md) is conditional on runtime support and permission. The primary agent can split independent work after agreeing on shared contracts or request an independent review of a risky change. It owns integration and runs final checks. Small or tightly coupled changes stay local.
 
+### Security, review and release readiness
+
+- Apply [security engineering](sw-eng/references/security.md) when trust boundaries, permissions, private data, secrets or dependencies change.
+- Use [independent review](sw-eng/references/review.md) for consequential changes. The primary agent validates findings and identifies self-review when a separate reviewer is unavailable.
+- Check [operational readiness](sw-eng/references/operations.md) for mixed versions, rollout signals, stop conditions and recovery.
+- Complete [final verification](sw-eng/references/verification.md) on the integrated revision and report unverified behavior.
+
 ## Test maintenance
 
 All three skills apply the [shared test maintenance rules](sw-eng/references/general.md#maintain-tests-with-each-change). When changing tests, inspect existing coverage first, consolidate equivalent cases and remove obsolete tests and unused fixtures within the affected scope. Keep distinct regression scenarios and verify that the remaining suite still detects the relevant failures.
 
 ## Routing checks
+
+Run the [behavioral regression exercises](evals/README.md) for a disposable implementation task with independent acceptance checks and a read-only release review.
 
 Try each request in a fresh session without a skill name to assess automatic selection. Inspect the references used and the evidence behind the answer.
 

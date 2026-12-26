@@ -1,0 +1,8 @@
+# Azure
+
+- Identify the Microsoft Entra tenant, subscription, resource group, region, service and hosting plan. Separate deployment and runtime identities. Prefer managed identities where supported. Verify role assignments at the narrowest practical scope, including inherited permissions and distinct management and data access.
+- For Azure Functions, inspect the trigger, extension version, hosting plan, per-instance concurrency and scale limits. Budget aggregate demand against database pools and downstream quotas. Measure queue age, memory, throttling and cost before tuning. Verify region and plan support for each proposed feature.
+- For Service Bus, identify receive mode, lock renewal and settlement responsibilities. In Peek-Lock mode, complete after durable processing. Handle lock loss or an uncertain completion with [idempotency](../../../be-eng/references/idempotency.md). Test redelivery and define dead-letter inspection and replay.
+- For App Service slot swaps, verify slot-specific settings, connection targets, identity permissions and warm-up health. Check old and new code against persisted data before switching traffic. Use [operational readiness](../operations.md) to plan rollback and reconciliation.
+
+Consult [Azure Well-Architected](https://learn.microsoft.com/en-us/azure/well-architected/), [Azure RBAC](https://learn.microsoft.com/en-us/azure/role-based-access-control/best-practices), [Functions concurrency](https://learn.microsoft.com/en-us/azure/azure-functions/functions-concurrency), [Service Bus settlement](https://learn.microsoft.com/en-us/azure/service-bus-messaging/message-transfers-locks-settlement) and [App Service slots](https://learn.microsoft.com/en-us/azure/app-service/deploy-staging-slots) for the affected service.
