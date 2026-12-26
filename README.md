@@ -68,6 +68,12 @@ The [stack guide](sw-eng/references/stacks.md) directs the agent to identify the
 | [React](sw-eng/references/stacks/react.md) | State ownership, effects, identity and rendering costs |
 | [Next.js](sw-eng/references/stacks/nextjs.md) | Router selection, server boundaries, authorization and cache invalidation |
 
+## Engineering workflow
+
+The [delivery workflow](sw-eng/references/workflow.md) pairs specification-driven development with test-driven implementation. Scale the specification to the task. For each testable behavior, verify a failing test, implement the change and refactor. Refactors start with passing characterization tests. Performance work starts with a baseline.
+
+[Subagent delegation](sw-eng/references/delegation.md) is conditional on runtime support and permission. The primary agent can split independent work after agreeing on shared contracts or request an independent review of a risky change. It owns integration and runs final checks. Small or tightly coupled changes stay local.
+
 ## Test maintenance
 
 All three skills apply the [shared test maintenance rules](sw-eng/references/general.md#maintain-tests-with-each-change). When changing tests, inspect existing coverage first, consolidate equivalent cases and remove obsolete tests and unused fixtures within the affected scope. Keep distinct regression scenarios and verify that the remaining suite still detects the relevant failures.

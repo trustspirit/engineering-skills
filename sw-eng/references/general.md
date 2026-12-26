@@ -2,6 +2,8 @@
 
 Apply these rules even when a specialist is invoked directly. For architecture, ownership or deployment decisions, read [system design](system-design.md). For technology-dependent choices, follow [stack selection and documentation](stacks.md). Read each document once.
 
+For implementation, follow the [delivery workflow](workflow.md) even on direct specialist entry. Assigned workers follow only their scoped steps and return results to the primary agent.
+
 ## Before changing code
 
 - Distinguish design, review, diagnosis and implementation. Check repository instructions, nearby code, public contracts, tests and commands. Keep design and review requests read-only unless implementation is requested.

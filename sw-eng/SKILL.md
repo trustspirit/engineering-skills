@@ -7,6 +7,8 @@ description: Default entry point for every software implementation request in an
 
 Start here before editing, even for a single file. Apply the [shared rules](references/general.md) once. Infer scope from the requested behavior and inspect the relevant entry points and callers. Follow the links below relative to this file. Read and apply the selected skills in the same session before changing their respective areas.
 
+For implementation, follow the [delivery workflow](references/workflow.md). Use [selective subagent delegation](references/delegation.md) for independent work or high-value review when permitted. Keep contract decisions and final verification with the primary agent.
+
 | Responsibility | Guidance |
 |---|---|
 | Architecture, service boundaries or deployment | [System design](references/system-design.md) and relevant specialists |
