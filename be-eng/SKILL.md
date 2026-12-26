@@ -1,14 +1,14 @@
 ---
 name: be-eng
 disable-model-invocation: true
-description: Backend specialist for sw-eng routing or explicit be-eng requests covering APIs, databases, idempotency, server resources, NestJS, Spring Boot, Firebase, AWS, Azure, GCP and Cloudflare.
+description: Backend specialist for sw-eng routing or explicit be-eng requests covering APIs, databases, idempotency, server resources, NestJS, Spring Boot, Redis, SQS, Kafka, Firebase, AWS, Azure, GCP and Cloudflare.
 ---
 
 # Backend engineering
 
 If selected implicitly for implementation before [sw-eng](../sw-eng/SKILL.md), apply the router first. Proceed directly when explicitly requested or already routed. Apply [shared rules](../sw-eng/references/general.md) once.
 
-- Framework or platform behavior → [stack guidance](../sw-eng/references/stacks.md)
+- Framework, cache, queue or streaming behavior → apply [capability checks](../sw-eng/references/stacks.md) and the relevant [Redis](../sw-eng/references/stacks/redis.md), [SQS](../sw-eng/references/stacks/sqs.md) or [Kafka](../sw-eng/references/stacks/kafka.md) guide.
 - Writes, retries, webhooks or asynchronous delivery → [idempotency and recovery](references/idempotency.md)
 - Schema, consistency, queries, migrations or DB settings → [database design](references/database.md)
 - Throughput, memory, batches, caching or pools → [server resources](references/runtime.md) and [measurement](../sw-eng/references/performance.md)

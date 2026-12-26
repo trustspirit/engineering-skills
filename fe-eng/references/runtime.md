@@ -1,6 +1,6 @@
 # Browser performance and memory
 
-Separate initial navigation, key interactions and repeated visits in production builds. For field data, compare mobile and desktop separately at the 75th percentile against LCP ≤ 2.5 seconds, INP ≤ 200 ms and CLS ≤ 0.1. Distinguish individual lab runs from field distributions.
+Separate initial navigation, key interactions and repeated visits in production builds. Use the project’s budgets and verify current [Web Vitals](https://web.dev/articles/vitals) definitions, thresholds and percentiles when reporting field performance. Compare mobile and desktop separately. If offline, report observed metrics against documented local targets and identify any unverified external benchmark. Distinguish individual lab runs from field distributions.
 
 1. **Network and initial display.** Inspect waterfalls for sequential independent requests, duplicates and blocking resources. Parallelize independent requests within resource limits. Split noncritical code and data. Make critical images discoverable early, defer offscreen images, reserve media dimensions and check font shifts.
 2. **Interactions.** Separate input delay, handler time and presentation delay in traces. Split long tasks or consider workers after accounting for transfer costs. Batch DOM reads and writes and narrow state subscriptions. Memoize measured repeated work and compare retained memory.

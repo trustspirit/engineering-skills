@@ -14,6 +14,12 @@ For any entry point, apply [security](security.md) to changes in identity, trust
 - Prefer the simplest solution that meets the requirement. Defer speculative configuration, abstractions and dependencies. Tie every change to the request or verification. Avoid unrelated refactors and formatting. Clean up unused code introduced by this change.
 - For multi-step work, pair each step with a check. Keep small tasks brief.
 
+## Reuse shared logic deliberately
+
+- Trace existing callers, helpers, components and contract tests by behavior before adding a new implementation. Compare invariants, permissions, error handling and reasons to change.
+- Put a shared business rule in its owning module. Keep transport, persistence and presentation differences in small adapters. For example, HTTP and queue handlers can call the same order transition while mapping failures to different responses. Client previews may reuse compatible pure rules while the server validates the final decision.
+- Prefer composition and narrow interfaces. Keep superficially similar rules separate when they evolve independently. Avoid a catch-all utility module or a shared component with conflicting flags. For a changed shared contract, verify representative consumers and preserve distinct failure cases.
+
 ## Maintain tests with each change
 
 Whenever writing or updating tests, review the existing tests for the affected behavior in the same change. Keep cleanup local to that scope.

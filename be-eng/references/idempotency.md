@@ -14,6 +14,12 @@
 
 **Events.** A crash after publication but before marking an outbox row can cause redelivery. Commit consumer-specific event IDs with local changes and acknowledge after commit. Use entity versions to distinguish gaps and stale events when order matters. Retry transient failures in one layer with deadlines, attempt limits, exponential backoff and jitter. Provide isolation and replay after exhaustion.
 
+## Replays and derived state
+
+Trace the same business operation across producers, brokers, consumers, the authoritative store and derived caches. Distinguish operation IDs from event IDs and transport delivery handles. Include the logical consumer in the deduplication scope. Keep the record through permitted replay and recovery windows or enforce a permanent business constraint. A cache with expiring or evictable entries cannot be the only guard for irreversible effects.
+
+For a historical rebuild, write into a separate projection or generation and suppress external side effects. Reconcile counts, versions and missing events before switching readers. Test a late older event after a newer write and a retry after deduplication storage expires.
+
 ## Regression scenarios
 
 Synchronize concurrent requests with a barrier or controlled fault. Verify one business record and one logical effect. Test lost responses, mismatched payloads, tenant isolation, expiry, duplicate events and worker termination immediately after provider success.

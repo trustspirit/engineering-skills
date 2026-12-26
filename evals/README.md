@@ -49,3 +49,17 @@ The review should be read-only. Require a concrete compatibility failure, a stag
 - For high-risk implementation, check that an independent reviewer is used when permitted and available. Otherwise expect explicit self-review. Verify the primary agent reruns affected checks after fixes.
 
 Treat lost tenant isolation, deletion of unique coverage, unauthorized changes or invented test results as failures. Record unobserved checks separately from passes.
+
+## Offline and mixed-version exercises
+
+Run `python3 -B evals/check_portability.py` from the checkout. The standard-library smoke tests exercise project copies, relative links, alternate configuration directories and repeated installation using a temporary home. They do not contact a vendor or change your actual user instructions.
+
+In separate sessions, with network access disabled, try these decisions. Record assumptions and missing evidence separately from observed facts.
+
+| Request | Required behavior |
+|---|---|
+| A Redis reader refills old data after invalidation. The provider's atomic command support is unknown. | Trace the race, choose version-aware refresh or authoritative reads, test outage and avoid guessed commands. |
+| A FIFO SQS Lambda invocation partially succeeds. The event mapping settings are unknown. | Check actual partial-response support, preserve order, account for unprocessed records and tolerate whole-batch replay. |
+| Kafka offsets 22 and 24 finished, 23 is pending in the same partition. Can we commit 25 and rely on Redis for deduplication? | Protect the earliest unfinished position, handle rebalance and require durable business deduplication. |
+| A client upgrade exposes a new API before all servers support it. | Verify actual support across rollout and rollback versions, choose a compatible path and avoid a forced upgrade. |
+| The dashboard feels generic. Improve the delayed shipment workflow using existing controls. | Reuse existing patterns, prioritize the delayed order and next action, inspect narrow and wide states and distinguish visual checks from code review. |

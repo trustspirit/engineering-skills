@@ -16,7 +16,7 @@ For implementation, follow the [delivery workflow](references/workflow.md). Use 
 | Cloud deployment, migrations or recovery | [Operational readiness](references/operations.md), [stack guidance](references/stacks.md) and [be-eng](../be-eng/SKILL.md) for service or data changes |
 | Review requests or high-risk changes | [Independent review](references/review.md) |
 | Technology-specific decisions | [Stack selection and official documentation](references/stacks.md) |
-| API, authorization, domain, persistence, workers or server resources | [be-eng](../be-eng/SKILL.md) |
+| API, authorization, domain, persistence, caching, messaging, workers or server resources | [be-eng](../be-eng/SKILL.md) |
 | UI, interactions, components, client state or browser resources | [fe-eng](../fe-eng/SKILL.md) |
 | Both sides of a contract or workflow | Both specialists |
 | Unknown source of latency or memory growth | [Measurement](references/performance.md), then the implicated specialist |

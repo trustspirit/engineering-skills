@@ -11,7 +11,10 @@ Inspect the affected application's manifest, lockfile, imports, build settings, 
 | NestJS modules, requests and dependency injection | [NestJS](stacks/nestjs.md) |
 | Spring Boot, JVM services, Java and Kotlin | [JVM and Spring](stacks/jvm.md) |
 | Firebase clients, Admin SDK, Rules and Firestore | [Firebase](stacks/firebase.md) |
-| AWS IAM, Lambda, ECS, EKS, SQS and rollout | [AWS](stacks/aws.md) |
+| Redis caching, leases, eviction and failover | [Redis](stacks/redis.md) |
+| SQS Standard or FIFO, consumer acknowledgments and redrive | [Amazon SQS](stacks/sqs.md) |
+| Kafka producers, consumer groups, partitions and replay | [Apache Kafka](stacks/kafka.md) |
+| AWS IAM, Lambda, ECS, EKS and rollout | [AWS](stacks/aws.md) |
 | Azure RBAC, Functions, Service Bus and App Service | [Azure](stacks/azure.md) |
 | GCP services, IAM, deployment and scaling | [Google Cloud](stacks/gcp.md) |
 | Cloudflare Workers, storage and edge caching | [Cloudflare](stacks/cloudflare.md) |
@@ -19,6 +22,17 @@ Inspect the affected application's manifest, lockfile, imports, build settings, 
 | Next.js routing, server boundaries and caching | [Next.js](stacks/nextjs.md) |
 
 Combine only relevant guides. Use deployment manifests and runtime bindings to select the cloud. For cross-cloud workflows, trace identity, retries, data residency and transfer costs at each handoff. For NestJS pool sizing on Cloud Run, read both. A routing-only Next.js change can skip React. A Firebase client change rarely requires a full GCP review. Apply the same lookup process to unlisted technologies.
+
+## Decide by capability
+
+Use this process across all stacks. Apply it once per decision, even when a technology guide links back here. Keep correctness requirements stable as APIs and defaults change.
+
+1. **State the invariant.** For example, one committed business effect must survive duplicate delivery. Identify the minimum capability the proposed solution requires.
+2. **Check effective behavior.** Separate requested configuration from resolved dependencies, runtime overrides, provider restrictions and feature flags. Prefer read-only evidence from the target when authorized. Use a local contract test or documented capability check when possible. A client method alone does not establish server support. Distinguish a permission error from an unsupported feature.
+3. **Handle mixed versions.** Include old readers, writers, workers and rollback versions still in service. Use the common supported behavior or stage a compatible transition. Test both paths where they differ. Gate optional optimizations until all affected participants can handle them.
+4. **Degrade safely.** If documentation moves, find the official product index and version selector. If offline, inspect pinned artifacts, bundled docs, code, configuration and isolated tests. Continue independent work. When support is unknown, choose a verified compatible path, such as reading authoritative data instead of relying on a cache optimization. If no safe path preserves the invariant, identify the exact blocked decision and missing evidence. Never silently weaken durability, authorization or consistency.
+
+Treat example numbers, feature names and vendor links as contextual. Do not hardcode current defaults, assume that emulators match production or require a particular documentation plugin. Use repository-native commands and available tooling.
 
 ## Check changing behavior
 

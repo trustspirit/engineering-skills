@@ -12,6 +12,10 @@
 - Check whether repeated rounded cards, badges, eyebrow labels, gradients, glow, icons and uniform three-column sections clarify grouping, state or identity. Remove decoration without a purpose. Preserve intentional styles that suit the product.
 - Avoid invented metrics, fake endorsements, dead controls and filler marketing copy. Label examples clearly. Use motion to convey cause and context and respect reduced motion preferences.
 
+## Review the actual result
+
+For new or redesigned screens, inspect representative rendered states at narrow and wide widths when possible. Identify the first decision a user can make, what content supports it and which existing pattern or component was reused. Revise a generic layout if decoration competes with the task. A delivery exception list, for example, should let an operator locate the next delayed order and act without interpreting decorative summary cards. Recheck the result after changes. If rendering is unavailable, distinguish source review from verified visual quality.
+
 ## Browser review
 
 - At a glance, identify the primary information and action. At normal size, inspect alignment, wrapping and contrast. Test localized text including Korean, long identifiers, large numbers, missing values, zoom, touch and virtual keyboards.

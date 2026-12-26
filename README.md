@@ -63,12 +63,19 @@ The [stack guide](sw-eng/references/stacks.md) directs the agent to identify the
 | [NestJS](sw-eng/references/stacks/nestjs.md) | Module boundaries, provider lifetime and request isolation |
 | [Java, Kotlin and Spring Boot](sw-eng/references/stacks/jvm.md) | JVM compatibility, transaction proxies, cancellation and blocking I/O |
 | [Firebase](sw-eng/references/stacks/firebase.md) | Client rules, server permissions, retryable transactions and listeners |
+| [Redis](sw-eng/references/stacks/redis.md) | Cache consistency, invalidation races, memory limits, leases and failover |
+| [Amazon SQS](sw-eng/references/stacks/sqs.md) | Standard and FIFO queues, visibility, batch handling, redelivery and recovery |
+| [Apache Kafka](sw-eng/references/stacks/kafka.md) | Partition ordering, producer guarantees, consumer offsets, replay and schemas |
 | [AWS](sw-eng/references/stacks/aws.md) | IAM roles, workload concurrency, SQS retries and rollout |
 | [Azure](sw-eng/references/stacks/azure.md) | Managed identities, Functions scaling, Service Bus settlement and slot swaps |
 | [Google Cloud](sw-eng/references/stacks/gcp.md) | Service identities, autoscaling, downstream limits and delivery guarantees |
 | [Cloudflare](sw-eng/references/stacks/cloudflare.md) | Compatibility dates, edge caching, storage consistency and resource limits |
 | [React](sw-eng/references/stacks/react.md) | State ownership, effects, identity and rendering costs |
 | [Next.js](sw-eng/references/stacks/nextjs.md) | Router selection, server boundaries, authorization and cache invalidation |
+
+### Compatibility across environments
+
+The [capability checks](sw-eng/references/stacks.md#decide-by-capability) cover mixed versions, managed services, unsupported features and offline work. Keep the business invariant fixed, verify the available mechanism and test a compatible fallback. The [shared logic rules](sw-eng/references/general.md#reuse-shared-logic-deliberately) complement [component reuse](fe-eng/references/components.md) and [product-specific design](fe-eng/references/design.md).
 
 ## Engineering workflow
 
@@ -89,7 +96,7 @@ All three skills apply the [shared test maintenance rules](sw-eng/references/gen
 
 ## Routing checks
 
-Run the [behavioral regression exercises](evals/README.md) for a disposable implementation task with independent acceptance checks and a read-only release review.
+Run `python3 -B evals/check_portability.py` to check project copies and isolated installation without network access. Run the [behavioral regression exercises](evals/README.md) for a disposable implementation task with independent acceptance checks and a read-only release review.
 
 Try each request in a fresh session without a skill name to assess automatic selection. Inspect the references used and the evidence behind the answer.
 
