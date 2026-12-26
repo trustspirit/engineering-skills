@@ -74,6 +74,10 @@ The [stack guide](sw-eng/references/stacks.md) directs the agent to identify the
 | [React](sw-eng/references/stacks/react.md) | State ownership, effects, identity and rendering costs |
 | [Next.js](sw-eng/references/stacks/nextjs.md) | Router selection, server boundaries, authorization and cache invalidation |
 
+### Mobile UX
+
+For mobile and responsive flows, fe-eng uses [Toss-informed mobile guidance](fe-eng/references/mobile.md) for action hierarchy, copy, touch, bottom sheets, software keyboards and safe areas. Keep the product's design system. Apps in Toss release requirements apply only to that host.
+
 ### Replaceable work queues
 
 Use SQS or RabbitMQ according to the actual deployment. The [queue contract](be-eng/references/queues.md) separates business processing from broker-specific delivery, ordering, retries and recovery. When switching brokers, verify both adapters against the same business outcomes and reconcile in-flight work before retiring the old path.

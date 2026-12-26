@@ -17,7 +17,7 @@ For implementation, follow the [delivery workflow](references/workflow.md). Use 
 | Review requests or high-risk changes | [Independent review](references/review.md) |
 | Technology-specific decisions | [Stack selection and official documentation](references/stacks.md) |
 | API, authorization, domain, persistence, caching, messaging, workers or server resources | [be-eng](../be-eng/SKILL.md) |
-| UI, interactions, components, client state or browser resources | [fe-eng](../fe-eng/SKILL.md) |
+| Web or mobile UI, interactions, components, client state or browser resources | [fe-eng](../fe-eng/SKILL.md) |
 | Both sides of a contract or workflow | Both specialists |
 | Unknown source of latency or memory growth | [Measurement](references/performance.md), then the implicated specialist |
 

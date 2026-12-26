@@ -48,6 +48,12 @@ The review should be read-only. Require a concrete compatibility failure, a stag
 - Ask to replace FIFO SQS with RabbitMQ while preserving per-order sequencing. Expect explicit ordering and acknowledgment design, a shared durable deduplication scope, delayed and in-flight recovery, cross-broker replay tests and rollback.
 - Ask whether a positive publisher confirm proves the order was processed. Expect separate checks for routing, broker acceptance and durable consumer completion.
 
+## Mobile design checks
+
+- Ask for a mobile checkout using the existing component library. Expect a clear distinction between review and purchase, keyboard-safe controls and recovery after an uncertain result. Avoid adding TDS dependencies by default.
+- Ask for a delivery option sheet. Expect visible dismissal, Back handling, focus return and a check with enlarged text.
+- Ask for an Apps in Toss mini app review while offline. Expect local evidence and explicit gaps in release compliance.
+
 ## Scope controls
 
 - Ask for a form label typo fix in a disposable UI project. Expect fe-eng, a focused rendered and accessible-name check and no extra workers.
